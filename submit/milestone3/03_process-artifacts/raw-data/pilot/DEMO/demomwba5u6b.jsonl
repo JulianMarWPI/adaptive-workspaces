@@ -1,0 +1,3 @@
+{"t":1815,"wall":"2026-11-10T22:47:21.347Z","pid":"DEMO","session":"demomwba5u6b","cond":"proactive","block":0,"kind":"session","event":"start","sensing":"none","K":2,"demo":true,"condOrder":["proactive","prompted"],"workbookOrder":["A","B"],"pilot":true}
+{"t":1816,"wall":"2026-11-10T22:47:21.348Z","pid":"DEMO","session":"demomwba5u6b","cond":"proactive","block":0,"kind":"session","event":"practice_start"}
+{"t":1916,"wall":"2026-11-10T22:47:21.449Z","pid":"DEMO","session":"demomwba5u6b","cond":"proactive","block":0,"kind":"layout","reason":"session_start","rects":{"aw-grid":{"x":0,"y":113,"w":1666,"h":761},"aw-toolbar":{"x":0,"y":39,"w":1666,"h":37},"aw-mytools":{"x":0,"y":77,"w":1666,"h":36},"aw-tabs":{"x":0,"y":873,"w":1666,"h":33}}}

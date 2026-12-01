@@ -1,0 +1,7 @@
+pid,session,cond,block,key,label,path,support,shown_t,sheets_remaining,decision,decide_s,later_tool_uses
+DEMO,demomw9lo7nm,proactive,1,p1rslwa5_6,Format and Sum Sheet,llm,2,3509.699999809265,3,accepted,0.54,1
+DEMO,demomw9lq80e,proactive,1,p1n88293_5,Format and Clean Sheet,llm,2,77324.0,4,accepted,7.87,2
+DEMO,demomw9lq80e,proactive,1,p1rslwa5_6,Format and Sum Sheet,llm,2,103874.0,3,edited,12.86,8
+DEMO,demomwa45dmf,proactive,1,p8t0atr_5,Format and Sum Sheet,llm,2,25508.0,4,accepted,0.87,0
+DEMO,demomwbg25bv,proactive,1,p47ult2_3,Format and Sum Sheet,llm,2,100518.0,3,accepted,4.07,1
+DEMO,demomwbg734p,proactive,1,p19188cp_4,Style and Format Sheet,llm,2,119019.0,4,accepted,28.39,1

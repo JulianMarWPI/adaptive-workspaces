@@ -1,0 +1,2 @@
+{"t":85390,"wall":"2026-11-11T01:35:55.890Z","pid":"P01","session":"smwbg6mlr","cond":"proactive","block":0,"kind":"session","event":"start","sensing":"none","K":3,"demo":false,"condOrder":["proactive","default"],"workbookOrder":["B","A"],"pilot":true}
+{"t":85425,"wall":"2026-11-11T01:35:55.926Z","pid":"P01","session":"smwbg6mlr","cond":"proactive","block":0,"kind":"layout","reason":"session_start","rects":{}}

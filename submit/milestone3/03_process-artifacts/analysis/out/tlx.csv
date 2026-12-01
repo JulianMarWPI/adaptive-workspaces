@@ -1,0 +1,17 @@
+pid,session,cond,block,mental,physical,temporal,performance,effort,frustration
+DEMO,demomvw39pz8,proactive,1,50,80,65,10,30,20
+DEMO,demomvw39pz8,prompted,2,0,0,55,0,0,0
+DEMO,demomw9lfwcn,proactive,1,25,70,65,15,75,60
+DEMO,demomw9lfwcn,prompted,2,30,40,35,35,20,20
+DEMO,demomw9lq80e,proactive,1,20,10,20,100,5,100
+DEMO,demomw9ykdld,proactive,1,20,85,50,50,50,50
+DEMO,demomw9ymac6,proactive,1,50,50,50,50,50,50
+DEMO,demomwbfsih3,proactive,1,50,50,50,50,50,50
+DEMO,demomwbfzdqv,proactive,1,50,50,50,50,50,50
+DEMO,demomwbfzdqv,prompted,2,50,50,50,50,50,50
+DEMO,demomwbfzl48,proactive,1,50,50,50,50,50,50
+DEMO,demomwbg734p,proactive,1,50,50,50,50,50,50
+DEMO,demomwbg734p,prompted,2,50,50,50,50,50,50
+P01,smw9yoh2k,proactive,1,50,50,50,50,50,50
+P01,smw9yoh2k,prompted,2,50,50,50,50,50,50
+P01,smw9yoh2k,default,3,50,50,50,50,50,50

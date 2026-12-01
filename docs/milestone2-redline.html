@@ -1,0 +1,392 @@
+<style>
+  :root{
+    --bg:#fcfcfa; --panel:#f4f3ee; --ink:#1c1e22; --soft:#4a4d54; --muted:#8a8d94;
+    --rule:#e2e0d8; --edit:#bf2f26; --edit-bg:#fbeceb; --edit-rule:#e7b7b2;
+    --accent:#3a5a7a;
+    --measure:44rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#15171b; --panel:#1e2127; --ink:#e8e9ec; --soft:#b3b6bd; --muted:#777b83;
+      --rule:#2c2f36; --edit:#ff8075; --edit-bg:#2a1a19; --edit-rule:#5c322e;
+      --accent:#8fb3d6;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#fcfcfa; --panel:#f4f3ee; --ink:#1c1e22; --soft:#4a4d54; --muted:#8a8d94;
+    --rule:#e2e0d8; --edit:#bf2f26; --edit-bg:#fbeceb; --edit-rule:#e7b7b2; --accent:#3a5a7a;
+  }
+  :root[data-theme="dark"]{
+    --bg:#15171b; --panel:#1e2127; --ink:#e8e9ec; --soft:#b3b6bd; --muted:#777b83;
+    --rule:#2c2f36; --edit:#ff8075; --edit-bg:#2a1a19; --edit-rule:#5c322e; --accent:#8fb3d6;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Iowan Old Style","Charter","Georgia",serif;
+    line-height:1.55; margin:0; padding:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--measure); margin:0 auto; padding:2.4rem 1.3rem 5rem}
+  .eyebrow{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    text-transform:uppercase; letter-spacing:.14em; font-size:.68rem;
+    font-weight:650; color:var(--muted);
+  }
+  h1{font-size:1.62rem; line-height:1.2; margin:.3rem 0 .5rem; text-wrap:balance; letter-spacing:-.01em}
+  h2{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:1.12rem; font-weight:680; letter-spacing:-.01em;
+    margin:2.4rem 0 .3rem; padding-bottom:.35rem; border-bottom:1px solid var(--rule);
+    text-wrap:balance;
+  }
+  h3{font-family:ui-sans-serif,system-ui,sans-serif; font-size:.94rem; font-weight:680; margin:1.3rem 0 .2rem}
+  p{margin:.55rem 0}
+  .byline{color:var(--soft); font-size:.92rem; margin:.1rem 0}
+  .byline a,a{color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  small,.small{font-size:.82rem; color:var(--soft)}
+
+  /* ---- edit markup ---- */
+  .add{color:var(--edit)}
+  .add strong{color:var(--edit)}
+  del.cut{color:var(--edit); text-decoration:line-through; text-decoration-thickness:1.5px; opacity:.85}
+  .ins{color:var(--edit); font-weight:600}
+  .note{
+    display:block; color:var(--edit); background:var(--edit-bg);
+    border:1px solid var(--edit-rule); border-left:3px solid var(--edit);
+    border-radius:6px; padding:.5rem .7rem; margin:.7rem 0;
+    font-family:ui-sans-serif,system-ui,sans-serif; font-size:.82rem; line-height:1.5;
+  }
+  .note b{font-weight:680}
+  .newbadge{
+    display:inline-block; font-family:ui-sans-serif,system-ui,sans-serif;
+    font-size:.64rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    color:#fff; background:var(--edit); border-radius:4px; padding:.12rem .42rem;
+    vertical-align:middle; margin-left:.5rem;
+  }
+  h2 .newbadge{vertical-align:.14em}
+
+  /* add-blocks: entire paragraphs/sections to insert */
+  .addblock{
+    color:var(--edit); background:var(--edit-bg);
+    border:1px solid var(--edit-rule); border-radius:8px;
+    padding:.75rem .95rem; margin:.8rem 0;
+  }
+  .addblock p{margin:.5rem 0}
+  .addblock strong{color:var(--edit)}
+
+  /* legend */
+  .legend{
+    background:var(--panel); border:1px solid var(--rule); border-radius:10px;
+    padding:.9rem 1.05rem; margin:1.4rem 0 .4rem;
+    font-family:ui-sans-serif,system-ui,sans-serif; font-size:.82rem; line-height:1.6;
+  }
+  .legend b{font-weight:680}
+  .legend ul{margin:.45rem 0 0; padding-left:1.1rem}
+  .legend li{margin:.15rem 0}
+  .divider{height:1px; background:var(--rule); border:0; margin:2rem 0}
+
+  table{border-collapse:collapse; width:100%; margin:.8rem 0; font-size:.86rem}
+  .tablewrap{overflow-x:auto}
+  th,td{border:1px solid var(--rule); padding:.4rem .6rem; text-align:left; vertical-align:top}
+  th{background:var(--panel); font-family:ui-sans-serif,system-ui,sans-serif; font-weight:650}
+  caption{caption-side:bottom; color:var(--soft); font-size:.8rem; padding-top:.4rem; text-align:left}
+  ol.proc{padding-left:1.2rem} ol.proc>li{margin:.35rem 0}
+  ul.tight{margin:.4rem 0; padding-left:1.15rem} ul.tight li{margin:.2rem 0}
+  .refs{font-size:.84rem; color:var(--soft)} .refs p{margin:.4rem 0}
+</style>
+
+<div class="wrap">
+
+  <span class="eyebrow">Milestone 2 · Redline</span>
+  <h1>Adaptive Workspaces: Evaluating AI-Proposed Interface Elements with Interaction Logs, EEG, and NASA-TLX</h1>
+  <p class="byline">Julian Mariscal, Gary DeVilbiss, Joshua Joubert · Worcester Polytechnic Institute · CS&nbsp;546, Prof.&nbsp;Erin&nbsp;Solovey</p>
+  <p class="byline">Prototype: <a href="https://github.com/JulianMarWPI/adaptive-workspaces">https://github.com/JulianMarWPI/adaptive-workspaces</a></p>
+
+  <div class="legend">
+    <b>How to read this redline.</b> Everything in your normal text color you already have — leave it.
+    <ul>
+      <li><span class="ins">Red text</span> = a word or sentence to add or change.</li>
+      <li><del class="cut">Red strike-through</del> = delete this word.</li>
+      <li><span class="note" style="margin:.35rem 0">A red box = an instruction or a whole block to paste in. Boxes marked <span class="newbadge">New section</span> are sections your doc is missing.</span></li>
+    </ul>
+    Six items are <b>required sections that are currently missing</b> (Research Questions, Ethics, a real Ecological Validity, Iteration, AI Module 1, Team Contributions, GenAI Disclosure) — those cost points if left out.
+  </div>
+
+  <!-- ABSTRACT -->
+  <h2>Abstract</h2>
+  <p>As AI copilots become common in workplace software, it is important to understand not only whether
+  they make people faster, but how they change cognitive effort and stress during the work itself. We built
+  an <del class="cut">Excel-based</del> <span class="ins">instrumented spreadsheet</span> AI copilot that
+  creates shortcuts for repetitive actions in two ways: from user prompts, or automatically when it detects a
+  repeated action sequence. In a within-subject<span class="ins">s</span> study,
+  <span class="ins">[N — fill in participant number]</span> participants complete
+  <del class="cut">Excel</del> <span class="ins">spreadsheet</span> tasks under three conditions (no copilot,
+  prompt-based copilot, automatic copilot), with condition order counterbalanced. Tasks are matched in
+  difficulty and built around repeated operations (plotting/labeling data and formatting tables) so that the
+  copilot has opportunities to help. Before the tasks, participants complete a performance-based
+  <del class="cut">Excel</del> <span class="ins">spreadsheet</span> skill test, used to examine whether
+  expertise moderates the effect of assistance, and a calibration block (rest and n-back) that anchors each
+  participant’s EEG workload index to known load levels. Productivity is measured by rubric-scored
+  correctness, completion time, and action logs. Cognitive load is measured using continuous EEG, with
+  timestamps for copilot events such as suggestion onset and acceptance. This is paired with a post-block
+  NASA-TLX questionnaire which yields perceived task difficulty and stress. We have three major hypotheses
+  for this study.</p>
+  <ul class="tight">
+    <li><b>H1)</b> Increased productivity when using a copilot for completing repetitive tasks.</li>
+    <li><b>H2)</b> Copilot assistance reduces perceived cognitive load and increases neural engagement with a task.</li>
+    <li><b>H3)</b> There will be heightened engagement when using an automatic copilot when compared to a prompt-based copilot.</li>
+  </ul>
+
+  <!-- RESEARCH QUESTIONS (NEW) -->
+  <h2>Research Questions <span class="newbadge">New section</span></h2>
+  <div class="addblock">
+    <p>State the questions the hypotheses answer (carry these over from Milestone 1):</p>
+    <p><strong>RQ1.</strong> Do AI-proposed shortcuts derived from observed repeated actions improve
+    productivity (time, steps, correctness) relative to a prompt-based copilot and an unassisted baseline?</p>
+    <p><strong>RQ2.</strong> How do users respond to automatic suggestions — which do they accept, keep, or dismiss?</p>
+    <p><strong>RQ3.</strong> Do EEG and NASA-TLX reveal cognitive costs or engagement changes that time-based
+    productivity measures alone would miss? (H1–H3 are our specific predictions.)</p>
+  </div>
+
+  <!-- METHOD -->
+  <h2>Method / Evaluation Plan</h2>
+
+  <div class="note">
+    <b>Add a one-line environment note here.</b> The three conditions run in our custom, fully-instrumented
+    spreadsheet application (the prototype linked above), not stock Excel. A controlled study needs
+    per-action logging, an injected copilot, and EEG markers aligned to suggestion onset — none of which
+    stock Excel exposes; the environment offers the standard spreadsheet affordances the task needs, and a
+    practice block mitigates unfamiliarity. <em>(This fixes the “Excel” wording and justifies the custom tool.)</em>
+  </div>
+
+  <h3>Procedure</h3>
+  <ol class="proc">
+    <li><b>Introduction.</b> Researchers will brief the participants on what is expected of them for this
+    study. This includes: the predicted amount of time to complete the experiment, what the main blocks of
+    the experiment are, what the EEG cap is, and an explanation of the NASA-TLX questionnaire. This section
+    concludes with a consent form for collecting anonymized screen recording, EEG, and NASA-TLX data from the
+    participants. The form also outlines the agreement for paying the participant for their time.
+      <div class="note"><b>Add an explicit ethics sentence (Study Design is graded on this):</b>
+      Participation is voluntary with the right to withdraw at any point. Data is identified only by
+      participant ID and stays on team-controlled devices (the application is local-only — no cloud, no
+      telemetry); workbooks are synthetic, so no personal data is handled; and no data is used to train any
+      model. Participants are debriefed on the study’s purpose at the end (Block&nbsp;3).</div>
+    </li>
+    <li><b>Block 1 (Calibration).</b>
+      <ul class="tight">
+        <li><del class="cut">Research</del> <span class="ins">Researchers</span> will ask the participant to
+        complete a short task in <del class="cut">excel</del> <span class="ins">the spreadsheet environment</span>,
+        such as plotting data, to gauge whether the participant's skills are good enough for the rest of the
+        experiment. If not, the session can end here.</li>
+        <li>Fit the EEG cap and begin recording the screen and EEG data.</li>
+        <li>Explain the n-back task.</li>
+        <li>Have the participant complete 1-back and 2-back tasks with a resting period before and in the
+        tasks. Have the participant move the mouse off the screen during resting periods so it is clear
+        during the screen recording that they are resting.</li>
+      </ul>
+    </li>
+    <li><b>Block 2 (Main Experiment).</b> <del class="cut">Research</del> <span class="ins">Researchers</span>
+    will explain the tasks to the participant and state that the participant is allowed to use any tools
+    present in the <del class="cut">excel</del> <span class="ins">spreadsheet</span> environment. Participants
+    will then have a short rest period. Next, they complete 6 tasks as described in the table below, with rest
+    periods between each pair of tasks.
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Condition type</th><th>Task type</th><th>Task number</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2">No copilot</td><td>Plotting/labeling data</td><td>Task 1</td></tr>
+            <tr><td>Formatting tables</td><td>Task 2</td></tr>
+            <tr><td rowspan="2">Prompt-based copilot</td><td>Plotting/labeling data</td><td>Task 3</td></tr>
+            <tr><td>Formatting tables</td><td>Task 4</td></tr>
+            <tr><td rowspan="2">Automatic copilot</td><td>Plotting/labeling data</td><td>Task 5</td></tr>
+            <tr><td>Formatting tables</td><td>Task 6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Table 1: Tasks and conditions.</p>
+      <div class="note"><b>Add a footnote to Table 1:</b> the prototype currently implements the
+      <b>formatting-tables</b> routine (what we piloted); the <b>plotting/labeling</b> task type is a planned
+      extension — chart rendering is not yet built. <em>(Otherwise the task table contradicts the Built Work.)</em></div>
+      <p>The condition order that the participant is greeted with will be counterbalanced
+      <del class="cut">to</del> so <span class="ins">that</span> the effect of order can be studied if it has
+      an impact on results. The order in which tasks can appear will also be counterbalanced, though tasks
+      1&nbsp;&amp;&nbsp;2, 3&nbsp;&amp;&nbsp;4, and 5&nbsp;&amp;&nbsp;6 will always be paired together. After
+      each pair of tasks is completed, the user will complete a NASA-TLX questionnaire form.</p>
+    </li>
+    <li><b>Block 3 (Debrief).</b> Researcher ends the recording session and removes the EEG. Researcher thanks
+    the participant and pays them an agreed-upon amount.</li>
+  </ol>
+
+  <!-- MEASURES -->
+  <h2>Evaluation / Measures</h2>
+  <p>There are a few things being measured in this experiment including the <del class="cut">excel</del>
+  <span class="ins">spreadsheet</span> task results, action logs of the user, EEG data, and NASA-TLX
+  questionnaire responses. The <del class="cut">excel</del> <span class="ins">spreadsheet</span> task results
+  and action logs <span class="ins">are used</span> to score the productivity of the user and verify that the
+  AI copilot is correctly generating shortcut tools. The n-back tests are included in the experiment to check
+  that cognitive load, as measured by the EEG, changes between a 1-back and 2-back test. After doing power
+  spectrum density analysis on the EEG data, we can expect to see a decrease in alpha (8–12&nbsp;Hz) band
+  power in the parietal lobe and an increase in theta (4–8&nbsp;Hz) band power in the frontal lobe when
+  cognitive load increases [1, 2]. Drops in alpha band power and increases in beta (12.5–30&nbsp;Hz) band
+  power within the prefrontal cortex have also been shown with increased stress [3]. Finally, there are the
+  NASA-TLX questionnaire responses which can show us if there is a decrease in perceived cognitive load when
+  using adaptive interfaces [1].</p>
+
+  <div class="addblock">
+    <p><strong>Add: how measures map to the hypotheses.</strong> Completion time, action counts, and
+    rubric-scored correctness test productivity (H1). The EEG band-power changes (frontal theta, parietal
+    alpha) together with NASA-TLX test the perceived-vs-neural load relationship (H2). EEG engagement
+    time-locked to suggestion onset, compared between the automatic and prompt-based conditions, tests H3. We
+    also log suggestion <strong>accept / dismiss / remove</strong> events (adoption, RQ2) and the pre-task
+    <strong>skill-test score</strong> as an exploratory expertise moderator.</p>
+  </div>
+
+  <div class="note"><b>Move your current “Ecological Validity” paragraph here</b> (the one about EEG engagement
+  vs. perceived cognitive load and the Duraisamy interpretation). That paragraph is about <em>interpreting
+  the measures</em>, not ecological validity — it belongs in this section.</div>
+
+  <!-- ECOLOGICAL VALIDITY -->
+  <h2>Ecological Validity</h2>
+  <div class="note"><b>Replace the current paragraph.</b> What you have now (EEG vs. NASA-TLX interpretation)
+  is a measures point — move it up to Evaluation / Measures. Ecological validity should argue that your task,
+  variables, and context reflect the real-world phenomenon. Use the block below.</div>
+  <div class="addblock">
+    <p>Our task reflects a real, recurring workflow we heard in our Milestone 1 interviews. P2 (Excel /
+    Power BI) described resetting column sizes “every time he makes another table on another sheet —
+    constantly going back and forth,” plus reformatting cells and rebuilding totals on “new workbooks over
+    and over … time wasted.” Our tasks reproduce that pattern — the same multi-step routine repeated across
+    structurally-similar sheets — which is exactly where a behavior-mining copilot could help, so the stimulus
+    reflects a phenomenon our users named rather than an artificial puzzle. The copilot is behaviorally
+    grounded (it mines real repeated actions, not Wizard-of-Oz) and runs locally with a notify-first
+    proposal, matching the deployment P1 said he would accept (local, “notify before executing”).</p>
+    <p>What remains artificial, and we note it: workbooks and data are synthetic; tasks are fixed rather than
+    self-chosen; a single lab session compresses a habit that is really multi-session; and the EEG cap and lab
+    are not a natural work environment. We frame the single-session design as a tractable proxy and describe
+    the multi-session, in-the-wild version as the ideal study.</p>
+  </div>
+
+  <!-- ITERATION (NEW) -->
+  <h2>Iteration <span class="newbadge">New section</span></h2>
+  <div class="addblock">
+    <p>We piloted both the copilot flow and the EEG pipeline and changed the design based on what we found:</p>
+    <p><strong>1.</strong> In an early run of the automatic condition the task ended after a single sheet, so
+    no repeat occurred and no suggestion appeared — a correct system that looked broken. We added a live
+    progress cue that tells the participant what unlocks a suggestion.</p>
+    <p><strong>2.</strong> The manual baseline’s one-click buttons did whole jobs, so the repetition the
+    copilot relieves didn’t feel effortful. We made each operation require aiming (select, then act) and made
+    blank-row deletion per-row — closer to real spreadsheet work.</p>
+    <p><strong>3.</strong> Sorting a cleaned sheet scrambled the total row; we pinned total rows at the bottom
+    and added a regression test.</p>
+    <p><strong>4.</strong> The n-back EEG pilot with dry electrodes was inconclusive (no discernible
+    frontal-theta / parietal-alpha separation), so we will switch to wet electrodes for the main study
+    (see Preliminary N-Back Results, below).</p>
+  </div>
+
+  <!-- AI MODULE 1 (NEW) -->
+  <h2>Working with AI — AI Module 1 <span class="newbadge">New section</span></h2>
+  <div class="addblock">
+    <p>Validating a naive “let the LLM watch and automate” design against our Milestone 1 interviews surfaced
+    four mismatches, each of which shaped the design:</p>
+    <p><strong>Notify first.</strong> P1 said automatic changes should notify before executing while prompted
+    ones can run immediately — so every automatic change is a proposal card that never auto-applies, while the
+    prompt-based condition runs on request.</p>
+    <p><strong>A repetition threshold the LLM doesn’t infer.</strong> P2 would accept auto-added tools only if
+    a pattern is caught within 2–3 repetitions, else he’d prompt — so a deterministic miner gates proposals on
+    a support threshold, and the prompt-based condition covers patterns below it.</p>
+    <p><strong>Over-reaching.</strong> The model will bundle anything repeated, including row deletion, but
+    users wanted control of destructive actions — so deletion is excluded from the learned tool and stays
+    manual.</p>
+    <p><strong>Locality.</strong> P1 would only accept a local AI isolated to one program — so the model runs
+    locally and sees only abstract operation names, never cell values.</p>
+  </div>
+
+  <!-- PROCESS ARTIFACTS -->
+  <h2>Process Artifacts</h2>
+  <p>See the following shared OneDrive folder for process artifacts. <b>Milestone 2</b></p>
+  <div class="note"><b>Add:</b> also include the prototype screenshots and the pilot interaction log from the
+  repo’s <code>docs/artifacts/</code> folder (manual-baseline → proposal card → steps → one-click reuse), so
+  the software iteration is visible alongside the EEG files.</div>
+
+  <!-- BUILT WORK / STATUS -->
+  <h2>Built Work / Status Document</h2>
+  <p>Repo / files: <a href="https://github.com/JulianMarWPI/adaptive-workspaces">https://github.com/JulianMarWPI/adaptive-workspaces</a></p>
+  <ul class="tight">
+    <li>Run it (it's local-only by design, so the repo is the demo): <code>npm install &amp;&amp; ollama pull
+    qwen3:8b &amp;&amp; npm run dev</code>, then open <code>/demo</code> for a seeded click-through or
+    <code>/setup</code> for the researcher screen. Everything runs offline — no cloud, no API keys.</li>
+    <li>Verification: an automated end-to-end browser test drives the full proactive loop (mine → LLM proposal
+    → accept → one-click reuse on a shuffled-column sheet) against the live local LLM and checks the resulting
+    sheet and event log; 77 unit tests cover the command engine, miner, generalizer, and server. All passing.</li>
+  </ul>
+
+  <h3>Preliminary N-Back Test Results</h3>
+  <p>Figure 1 shows the results of the power spectrum density analysis of EEG data at rest, a 1-back task, and
+  a 2-back task. This was measured using an 8-channel Unicorn Hybrid Black EEG cap with the Fz probe above the
+  frontal lobe and Pz probe above the parietal lobe. The results of this experiment are inconclusive, where we
+  had expected a decrease in alpha (8–12&nbsp;Hz) band power at Pz and an increase in theta (4–8&nbsp;Hz) band
+  power at Fz but there is no <del class="cut">discernable</del> <span class="ins">discernible</span>
+  difference between the signals. Wet electrodes should be used for future experiments to get a better signal.</p>
+  <p class="small">Figure 1: Preliminary N-Back Test Results, Dry Electrodes, 0.5–30&nbsp;Hz Bandpass, 60&nbsp;Hz Notch</p>
+  <div class="note"><b>Check:</b> make sure the Figure 1 image is actually embedded in the submitted PDF, not
+  only in OneDrive.</div>
+  <p>Analysis was done in Visual Studio Code using the Microsoft Jupyter extension. All files for this analysis
+  can be found in the previously stated OneDrive folder under Milestone 2 → Built Work → Experiments.</p>
+
+  <div class="addblock">
+    <p><strong>Add a short “status &amp; what’s left” (the Status criterion asks for it):</strong> Built and
+    verified — the three-condition copilot, logging with copilot event markers, correctness checker, and
+    NASA-TLX. Remaining before Milestone 3: recruit participants and run the full three-condition study with
+    EEG; switch to wet electrodes; build the plotting/labeling task type; and finalize the PSD analysis
+    normalized to each participant’s n-back anchors. Main risk: EEG throughput — fitting and recording every
+    participant within the semester.</p>
+  </div>
+
+  <!-- TEAM CONTRIBUTIONS (NEW) -->
+  <h2>Team Contributions <span class="newbadge">New section</span></h2>
+  <div class="addblock">
+    <p><strong>Julian Mariscal:</strong> built the copilot layer (repeat miner, local-LLM proposer with
+    validation/fallback, automatic proposal UI) and led the prototype pilot and iteration.</p>
+    <p><strong>Gary DeVilbiss:</strong> EEG setup and recording, n-back calibration, power-spectral-density
+    analysis, and the ethics / recruitment plan. <em>[confirm wording]</em></p>
+    <p><strong>Joshua Joubert:</strong> study design — the three-condition structure, task table and
+    counterbalancing, and the measures-to-hypothesis mapping. <em>[confirm wording]</em></p>
+  </div>
+
+  <!-- GENAI (NEW) -->
+  <h2>Generative-AI Disclosure <span class="newbadge">New section</span></h2>
+  <div class="addblock">
+    <p><strong>In the system (studied, not incidental):</strong> a local qwen3:8b model names mined routines
+    and writes proposal text; it runs on-device and sees no participant data.</p>
+    <p><strong>In our process:</strong> we used Claude Code (Anthropic) for prototype implementation,
+    debugging, and drafting/editing portions of this document, and <span class="ins">[add any others — e.g.
+    ChatGPT for the Milestone 1 literature search]</span>. All AI output was reviewed and validated by the
+    team against our own code and our Milestone 1 user data.</p>
+  </div>
+
+  <!-- SOURCES -->
+  <h2>Sources</h2>
+  <div class="refs">
+    <p>[1] Duraisamy, S., Attygalle, N. T., Emami, P., Vanderdonckt, J., &amp; Leiva, L. A. (2026, June).
+    Evaluating Real-Time Adaptive Interfaces through EEG-derived and Self-reported Mental Workload Indicators.
+    In <em>Companion Proceedings of the 18th ACM SIGCHI Symposium on Engineering Interactive Computing
+    Systems</em> (pp. 40–47).</p>
+    <p>[2] Thomas Kosch, Jakob Karolus, Johannes Zagermann, Harald Reiterer, Albrecht Schmidt, and Paweł W.
+    Woźniak. 2023. A Survey on Measuring Cognitive Workload in Human-Computer Interaction. <em>ACM Comput.
+    Surv.</em> 55, 13s, Article 283, 39 pages.</p>
+    <p>[3] Al-Shargie, F., Kiguchi, M., Badruddin, N., Dass, S. C., Hani, A. F. M., &amp; Tang, T. B. 2016.
+    Mental stress assessment using simultaneous measurement of EEG and fNIRS. <em>Biomedical Optics
+    Express</em>, 7(10), 3882–3898.</p>
+  </div>
+
+  <hr class="divider">
+  <p class="small"><b>Quick checklist of every change above:</b> ① Abstract &amp; procedure: “Excel” → “spreadsheet”
+  wording + “within-subjects”. ② New <b>Research Questions</b>. ③ New environment note in Method. ④ New
+  <b>Ethics</b> sentence. ⑤ “Researchers” fixes + “counterbalanced so that”. ⑥ Table 1 footnote (plotting =
+  planned extension). ⑦ Measures: map to H1–H3 + add adoption/skill measures. ⑧ Move the EEG-vs-TLX paragraph
+  into Measures. ⑨ Rewrite <b>Ecological Validity</b>. ⑩ New <b>Iteration</b> section. ⑪ New <b>AI Module 1</b>
+  section. ⑫ Status “what’s left” paragraph + Figure 1 embed check. ⑬ New <b>Team Contributions</b>. ⑭ New
+  <b>GenAI Disclosure</b>. ⑮ Fill <b>[N]</b>; fix “discernible”.</p>
+
+</div>
